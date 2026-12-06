@@ -1,0 +1,1089 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Core Evverse user profile, preferences, and bounded ticket/RSVP/saved event IDs.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Short festival and event bio."
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "User island city/region."
+        },
+        "evverseId": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^EV-[A-Z0-9]{5}$",
+          "description": "Shareable QR code connection ID."
+        },
+        "avatar": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Profile avatar URL."
+        },
+        "locationAccess": {
+          "type": "boolean"
+        },
+        "pushNotifications": {
+          "type": "boolean"
+        },
+        "geofencedAlerts": {
+          "type": "boolean"
+        },
+        "organiserSubscribed": {
+          "type": "boolean"
+        },
+        "trialDaysLeft": {
+          "type": "integer"
+        },
+        "savedIds": {
+          "type": "array",
+          "description": "Bounded list of saved event IDs (max 50)."
+        },
+        "goingIds": {
+          "type": "array",
+          "description": "Bounded list of RSVP Going event IDs (max 50)."
+        },
+        "purchasedTicketIds": {
+          "type": "array",
+          "description": "Bounded list of purchased ticket event IDs (max 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "bio",
+        "location",
+        "evverseId",
+        "avatar",
+        "locationAccess",
+        "pushNotifications",
+        "geofencedAlerts",
+        "organiserSubscribed",
+        "trialDaysLeft",
+        "savedIds",
+        "goingIds",
+        "purchasedTicketIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateAccountInfo": {
+      "title": "PrivateAccountInfo",
+      "description": "Isolated PII record for a user's verified email address.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Published Evverse local event in Saint Lucia.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "dateIso": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "timeRange": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "venueFull": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "price": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Music", "Nightlife", "Beach", "Culture"],
+          "maxLength": 20
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of up to 10 tags."
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150000
+        },
+        "likes": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "reviewCount": {
+          "type": "integer"
+        },
+        "organiserUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "organiserName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "organiserInitials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "organiserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "organiserThreadId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "maxLength": 16
+        },
+        "isDemoSeed": {
+          "type": "boolean"
+        },
+        "latestHeadline": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "latestDetail": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "dateLabel",
+        "dateIso",
+        "timeRange",
+        "venue",
+        "venueFull",
+        "distanceKm",
+        "price",
+        "category",
+        "tags",
+        "image",
+        "likes",
+        "rating",
+        "reviewCount",
+        "organiserUid",
+        "organiserName",
+        "organiserInitials",
+        "organiserId",
+        "organiserThreadId",
+        "visibility",
+        "isDemoSeed",
+        "latestHeadline",
+        "latestDetail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EventLike": {
+      "title": "EventLike",
+      "description": "User like record paired atomically with Event likes count.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "eventId", "createdAt"]
+    },
+    "EventComment": {
+      "title": "EventComment",
+      "description": "Attendee rating and comment on an event.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "eventId",
+        "authorUid",
+        "author",
+        "rating",
+        "text",
+        "createdAtLabel",
+        "createdAt"
+      ]
+    },
+    "GalleryAlbum": {
+      "title": "GalleryAlbum",
+      "description": "Official event album curated by organisers and invited photographers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Nightlife", "Festivals", "Music"],
+          "maxLength": 20
+        },
+        "coverImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150000
+        },
+        "photographerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photographerInstagram": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "hashtag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "editionLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "isEarlierEdition": {
+          "type": "boolean"
+        },
+        "maxPhotos": {
+          "type": "integer"
+        },
+        "maxVideoSec": {
+          "type": "integer"
+        },
+        "organiserUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "eventId",
+        "eventTitle",
+        "dateLabel",
+        "venue",
+        "category",
+        "coverImage",
+        "photographerName",
+        "photographerInstagram",
+        "hashtag",
+        "editionLabel",
+        "isEarlierEdition",
+        "maxPhotos",
+        "maxVideoSec",
+        "organiserUid",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AlbumMedia": {
+      "title": "AlbumMedia",
+      "description": "Individual photo or short video clip inside an official event album.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "albumId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150000
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "isVideo": {
+          "type": "boolean"
+        },
+        "durationSec": {
+          "type": "integer"
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "uploadedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "uploadedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "organiserUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "photographerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photographerInstagram": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "pending"],
+          "maxLength": 16
+        },
+        "uploadedByRole": {
+          "type": "string",
+          "enum": ["organiser", "photographer"],
+          "maxLength": 20
+        },
+        "inviteId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "albumId",
+        "eventId",
+        "src",
+        "alt",
+        "isVideo",
+        "durationSec",
+        "caption",
+        "uploadedBy",
+        "uploadedByUid",
+        "organiserUid",
+        "photographerName",
+        "photographerInstagram",
+        "status",
+        "uploadedByRole",
+        "inviteId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PhotographerInvite": {
+      "title": "PhotographerInvite",
+      "description": "Single-event upload invite granted by an organiser to a photographer.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "organiserUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "inviteCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^PH-[A-Z0-9]{4,10}$"
+        },
+        "inviteLink": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "photographerUserId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "photographerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photographerInstagram": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "eventId",
+        "eventTitle",
+        "organiserUid",
+        "inviteCode",
+        "inviteLink",
+        "photographerUserId",
+        "photographerName",
+        "photographerInstagram",
+        "createdAtLabel",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Attendee removal request or content report queued for admin review.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "albumId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "albumTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "mediaId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mediaSrc": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150000
+        },
+        "mediaAlt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "type": {
+          "type": "string",
+          "enum": ["removal_request", "report"],
+          "maxLength": 24
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "submittedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "submittedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "submittedAtLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "removed", "dismissed"],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "albumId",
+        "albumTitle",
+        "mediaId",
+        "mediaSrc",
+        "mediaAlt",
+        "type",
+        "reason",
+        "submittedBy",
+        "submittedByUid",
+        "submittedAtLabel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EventUpdate": {
+      "title": "EventUpdate",
+      "description": "Organiser announcement or schedule alert for an event.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "badgeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "timestampLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "icon": {
+          "type": "string",
+          "enum": ["schedule", "location_on", "near_me", "confirmation_number", "directions_bus"],
+          "maxLength": 32
+        },
+        "ctaLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "organiserUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "eventId",
+        "eventTitle",
+        "badgeLabel",
+        "title",
+        "body",
+        "timestampLabel",
+        "icon",
+        "ctaLabel",
+        "organiserUid",
+        "visibility",
+        "createdAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "User-owned QR or organiser conversation thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "initials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "evverseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "avatarBg": {
+          "type": "string",
+          "enum": ["primary", "secondary", "neutral"],
+          "maxLength": 16
+        },
+        "lastMessage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastTime": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "unreadCount": {
+          "type": "integer"
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "connectedNote": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "name",
+        "initials",
+        "evverseId",
+        "avatarBg",
+        "lastMessage",
+        "lastTime",
+        "unreadCount",
+        "muted",
+        "connectedNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a user's conversation thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "threadId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["me", "them"],
+          "maxLength": 8
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "threadId", "ownerUid", "sender", "text", "time", "createdAt"]
+    },
+    "ChatRequest": {
+      "title": "ChatRequest",
+      "description": "Pending QR code connection request owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "initials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "evverseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "timeAgo": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerUid", "name", "initials", "evverseId", "timeAgo", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User blocked from QR messaging.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "initials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "blockedDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerUid", "name", "initials", "blockedDate", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Server-provisioned admin role marker.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/userProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile, preferences, and bounded event ID lists."
+    },
+    "/userProfiles/{userId}/private/{infoId}": {
+      "schema": { "$ref": "#/entities/PrivateAccountInfo" },
+      "description": "PII-isolated private contact record (email) readable only by owner or admin."
+    },
+    "/userProfiles/{userId}/chatThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "User's QR and organiser chat threads."
+    },
+    "/userProfiles/{userId}/chatThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a user's chat thread."
+    },
+    "/userProfiles/{userId}/chatRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ChatRequest" },
+      "description": "Pending QR connection requests for the user."
+    },
+    "/userProfiles/{userId}/blockedUsers/{blockId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Blocked contacts for the user."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Publicly discoverable local events."
+    },
+    "/events/{eventId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/EventLike" },
+      "description": "Individual user likes paired atomically with Event.likes."
+    },
+    "/events/{eventId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/EventComment" },
+      "description": "Event ratings and attendee comments."
+    },
+    "/albums/{albumId}": {
+      "schema": { "$ref": "#/entities/GalleryAlbum" },
+      "description": "Official event photo/video albums."
+    },
+    "/albums/{albumId}/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/AlbumMedia" },
+      "description": "Official album photos and short clips; pending items stay hidden until approved."
+    },
+    "/photographerInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/PhotographerInvite" },
+      "description": "Single-event photographer upload invites created by organisers."
+    },
+    "/moderationReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Removal requests and content reports queued for admin moderation."
+    },
+    "/updates/{updateId}": {
+      "schema": { "$ref": "#/entities/EventUpdate" },
+      "description": "Public event updates and schedule alerts."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted admin marker documents."
+    }
+  }
+}

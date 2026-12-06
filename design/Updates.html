@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Updates — Sunline</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a40bc2f42a42ae09===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FF5C8A',
+        'success': '#6D28D9',
+        'warning': '#FFB830',
+        'light-primary': '#6D28D9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8B5CF6',
+        'light-on-primary-container': '#100F10',
+        'light-secondary': '#C81E5D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E5',
+        'light-on-secondary-container': '#6B082D',
+        'light-tertiary': '#873D33',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A55449',
+        'light-on-tertiary-container': '#FFE9E5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAF6',
+        'light-on-background': '#181D1A',
+        'light-surface': '#F6FAF6',
+        'light-surface-dim': '#D7DBD7',
+        'light-surface-bright': '#F6FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5F0',
+        'light-surface-container': '#EBEFEB',
+        'light-surface-container-high': '#E5E9E5',
+        'light-surface-container-highest': '#DFE4DF',
+        'light-on-surface': '#181D1A',
+        'light-surface-variant': '#D9E5DE',
+        'light-on-surface-variant': '#3E4944',
+        'light-outline': '#6E7A74',
+        'light-outline-variant': '#BDC9C2',
+        'light-inverse-surface': '#2D312F',
+        'light-inverse-on-surface': '#EEF2EE',
+        'light-inverse-primary': '#C084FC',
+        'dark-primary': '#C084FC',
+        'dark-on-primary': '#1E0538',
+        'dark-primary-container': '#7E22CE',
+        'dark-on-primary-container': '#F3E8FF',
+        'dark-secondary': '#FF5C8A',
+        'dark-on-secondary': '#2B0010',
+        'dark-secondary-container': '#8F1B3F',
+        'dark-on-secondary-container': '#FFD9E3',
+        'dark-tertiary': '#FFB830',
+        'dark-on-tertiary': '#2B1B00',
+        'dark-tertiary-container': '#664200',
+        'dark-on-tertiary-container': '#FFE7B8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14181D',
+        'dark-on-background': '#F1F4F8',
+        'dark-surface': '#14181D',
+        'dark-surface-dim': '#0E1115',
+        'dark-surface-bright': '#2A313A',
+        'dark-surface-container-lowest': '#0E1115',
+        'dark-surface-container-low': '#1C2229',
+        'dark-surface-container': '#242B33',
+        'dark-surface-container-high': '#2C343D',
+        'dark-surface-container-highest': '#353E49',
+        'dark-on-surface': '#F1F4F8',
+        'dark-surface-variant': '#2C343D',
+        'dark-on-surface-variant': '#B8C2CC',
+        'dark-outline': '#8B95A1',
+        'dark-outline-variant': '#363F4A',
+        'dark-inverse-surface': '#F1F4F8',
+        'dark-inverse-on-surface': '#14181D',
+        'dark-inverse-primary': '#6D28D9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface relative overflow-hidden flex flex-col">
+    <div class="pointer-events-none absolute top-0 inset-x-0 h-40 overflow-hidden" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcauUm__BF7_IpzcBfw0evU64CtdA3aDEOyx8tnY0o5cpLLGCjXidp1zz47A8BLgYJsm9K0hxCwGMSh2Mx-ReDapEDg4hPxINORTTygEf2CTsScDXCDk4TiNv_FX4jIMotvQ-7co02hbNnD2udyafma_hBBOH4UZuf6zzx_-nDX9L9b0bwAsdSm8S1PBozplG-8dqClWvqs3PqV661g3PqqvVCkh-j_FYKb53_Mfe28pzrVSqVh7AXUGc8DTPg" alt class="w-full h-full object-cover opacity-15" data-stitch-original-src="f485d089dd1f5c4a===../../images/powder_splash_purple.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent to-light-surface"></div>
+    </div>
+    <header class="relative z-10 px-page-margin pt-6 pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Live feed</span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Updates</h1>
+      </div>
+
+      <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low text-light-on-surface border border-light-outline-variant rounded-full px-3.5 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+        <span data-design-text-token="label-md">Mark all read</span>
+      </button>
+    </header>
+
+    <main class="relative z-10 flex-1 px-page-margin pb-28 flex flex-col gap-gutter-xl">
+      <section class="flex flex-col gap-gutter-md" aria-label="Connect and share">
+        <div class="flex items-baseline justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Get social with it</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Community</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../gallery/Gallery.html" class="col-span-2 relative h-36 rounded-lg overflow-hidden border border-light-outline-variant flex items-center justify-center p-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAz6C5MCVRO_RhBKS4jKyoIXjvnrJ4AxBmbU4VSlVdcxqmlAOq7PjJzq2U2g_PwqT8XOQ3XuCfsP9V_Co8qZaOWMFcdZMe2rzZrFyhSWaQ8wYVG0-IzZ_DZavFkl9gd6LpjGh_pKeMMiTXk6Ik-DeGwAMTFtYYAYbbS_ZI2En8DDpZgr7QF_0poWfVUtDYvoiIuSygICUcPa4qH0h4e49_7QDHiGpvcOIIYMKcuYCplgOtPqA4yH26STa0" alt="Festival powder splash background" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="fe59522f047c088e===../../images/powder_splash_bg.jpg">
+            <div class="relative z-10 bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-5 py-3 text-center">
+              <span data-design-text-token="title-lg" class="font-display text-title-lg text-light-on-surface uppercase tracking-wide">Share your pics &amp; vids</span>
+            </div>
+          </a>
+
+          <a href="#" class="relative h-28 rounded-lg overflow-hidden border border-light-outline-variant flex items-center justify-center p-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAz6C5MCVRO_RhBKS4jKyoIXjvnrJ4AxBmbU4VSlVdcxqmlAOq7PjJzq2U2g_PwqT8XOQ3XuCfsP9V_Co8qZaOWMFcdZMe2rzZrFyhSWaQ8wYVG0-IzZ_DZavFkl9gd6LpjGh_pKeMMiTXk6Ik-DeGwAMTFtYYAYbbS_ZI2En8DDpZgr7QF_0poWfVUtDYvoiIuSygICUcPa4qH0h4e49_7QDHiGpvcOIIYMKcuYCplgOtPqA4yH26STa0" alt="Festival powder texture" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="fe59522f047c088e===../../images/powder_splash_bg.jpg">
+            <div class="relative z-10 bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-4 py-2 text-center">
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface uppercase">Facebook</span>
+            </div>
+          </a>
+
+          <a href="#" class="relative h-28 rounded-lg overflow-hidden border border-light-outline-variant flex items-center justify-center p-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAz6C5MCVRO_RhBKS4jKyoIXjvnrJ4AxBmbU4VSlVdcxqmlAOq7PjJzq2U2g_PwqT8XOQ3XuCfsP9V_Co8qZaOWMFcdZMe2rzZrFyhSWaQ8wYVG0-IzZ_DZavFkl9gd6LpjGh_pKeMMiTXk6Ik-DeGwAMTFtYYAYbbS_ZI2En8DDpZgr7QF_0poWfVUtDYvoiIuSygICUcPa4qH0h4e49_7QDHiGpvcOIIYMKcuYCplgOtPqA4yH26STa0" alt="Festival powder texture" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="fe59522f047c088e===../../images/powder_splash_bg.jpg">
+            <div class="relative z-10 bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-4 py-2 text-center">
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface uppercase">Instagram</span>
+            </div>
+          </a>
+
+          <a href="#" class="col-span-2 relative h-24 rounded-lg overflow-hidden border border-light-outline-variant flex items-center justify-center p-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAz6C5MCVRO_RhBKS4jKyoIXjvnrJ4AxBmbU4VSlVdcxqmlAOq7PjJzq2U2g_PwqT8XOQ3XuCfsP9V_Co8qZaOWMFcdZMe2rzZrFyhSWaQ8wYVG0-IzZ_DZavFkl9gd6LpjGh_pKeMMiTXk6Ik-DeGwAMTFtYYAYbbS_ZI2En8DDpZgr7QF_0poWfVUtDYvoiIuSygICUcPa4qH0h4e49_7QDHiGpvcOIIYMKcuYCplgOtPqA4yH26STa0" alt="Festival powder texture" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="fe59522f047c088e===../../images/powder_splash_bg.jpg">
+            <div class="relative z-10 bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-6 py-2.5 flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">forum</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface uppercase">Event Chat</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-md" aria-label="Today&#39;s updates">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Today</h2>
+
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+              </span>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Tier 1 tickets closing soon</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18 mins ago</p>
+              </div>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full bg-light-secondary shrink-0" aria-label="Unread"></span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Paint &amp; Powder Fete $35 early passes close tonight at 11:59 PM before tier 2 pricing opens.
+          </p>
+          <footer class="flex items-center justify-end">
+            <a href="../event-detail/EventDetail.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">View event</a>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_bus</span>
+              </span>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Shuttle pickup added</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">2 hours ago</p>
+              </div>
+            </div>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Beach Retreat at Maracas Bay now includes an 8:15 AM shuttle from Queen&#39;s Park West.
+          </p>
+          <footer class="flex items-center justify-end">
+            <a href="../event-detail/EventDetail.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">See pickup details</a>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <nav aria-label="Primary" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm grid grid-cols-4 items-center">
+      <a href="../discover-events/DiscoverEvents.html" class="flex flex-col items-center justify-center gap-gutter-xs py-1 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Discover</span>
+      </a>
+      <a href="../updates/Updates.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-1 text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Updates</span>
+      </a>
+      <a href="../gallery/Gallery.html" class="flex flex-col items-center justify-center gap-gutter-xs py-1 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_library</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Gallery</span>
+      </a>
+      <a href="../profile/Profile.html" class="flex flex-col items-center justify-center gap-gutter-xs py-1 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

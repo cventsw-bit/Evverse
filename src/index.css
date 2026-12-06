@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-accent: #FF5C8A;
+  --color-success: #6D28D9;
+  --color-warning: #FFB830;
+
+  --color-light-primary: #6D28D9;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #8B5CF6;
+  --color-light-on-primary-container: #100F10;
+  --color-light-secondary: #C81E5D;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFD9E5;
+  --color-light-on-secondary-container: #6B082D;
+  --color-light-tertiary: #873D33;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #A55449;
+  --color-light-on-tertiary-container: #FFE9E5;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F6FAF6;
+  --color-light-on-background: #181D1A;
+  --color-light-surface: #F6FAF6;
+  --color-light-surface-dim: #D7DBD7;
+  --color-light-surface-bright: #F6FAF6;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F0F5F0;
+  --color-light-surface-container: #EBEFEB;
+  --color-light-surface-container-high: #E5E9E5;
+  --color-light-surface-container-highest: #DFE4DF;
+  --color-light-on-surface: #181D1A;
+  --color-light-surface-variant: #D9E5DE;
+  --color-light-on-surface-variant: #3E4944;
+  --color-light-outline: #6E7A74;
+  --color-light-outline-variant: #BDC9C2;
+  --color-light-inverse-surface: #2D312F;
+  --color-light-inverse-on-surface: #EEF2EE;
+  --color-light-inverse-primary: #C084FC;
+
+  --color-dark-primary: #C084FC;
+  --color-dark-on-primary: #1E0538;
+  --color-dark-primary-container: #7E22CE;
+  --color-dark-on-primary-container: #F3E8FF;
+  --color-dark-secondary: #FF5C8A;
+  --color-dark-on-secondary: #2B0010;
+  --color-dark-secondary-container: #8F1B3F;
+  --color-dark-on-secondary-container: #FFD9E3;
+  --color-dark-tertiary: #FFB830;
+  --color-dark-on-tertiary: #2B1B00;
+  --color-dark-tertiary-container: #664200;
+  --color-dark-on-tertiary-container: #FFE7B8;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #14181D;
+  --color-dark-on-background: #F1F4F8;
+  --color-dark-surface: #14181D;
+  --color-dark-surface-dim: #0E1115;
+  --color-dark-surface-bright: #2A313A;
+  --color-dark-surface-container-lowest: #0E1115;
+  --color-dark-surface-container-low: #1C2229;
+  --color-dark-surface-container: #242B33;
+  --color-dark-surface-container-high: #2C343D;
+  --color-dark-surface-container-highest: #353E49;
+  --color-dark-on-surface: #F1F4F8;
+  --color-dark-surface-variant: #2C343D;
+  --color-dark-on-surface-variant: #B8C2CC;
+  --color-dark-outline: #8B95A1;
+  --color-dark-outline-variant: #363F4A;
+  --color-dark-inverse-surface: #F1F4F8;
+  --color-dark-inverse-on-surface: #14181D;
+  --color-dark-inverse-primary: #6D28D9;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-page-margin: 20px;
+  --spacing-section: 32px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F6FAF6;
+    color: #181D1A;
+    font-family: var(--font-body);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

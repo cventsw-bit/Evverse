@@ -1,0 +1,6 @@
+{
+  "name": "Evverse",
+  "description": "Local event discovery, live updates, photo gallery, and QR-connected event chat for Saint Lucia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
